@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>검 강화하기</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="hud">
+    <div class="money">
+      <div class="label">보유 금액</div>
+      <div class="val" id="moneyText">0원</div>
+    </div>
+    <button class="helpChip" id="helpBtn" title="도움말">
+      <span class="chipDot"></span>
+      도움말
+    </button>
+  </div>
+
+  <div class="wrap">
+    <main class="main">
+      <section class="stage">
+        <div class="swordArea">
+          <div class="badge">
+            <div class="lvl" id="lvlText">Lv. 1</div>
+            <div class="name" id="nameText">나무검</div>
+          </div>
+
+          <div class="swordFrame">
+            <img id="swordImg" class="swordImg" alt="검" />
+            <div class="spark" id="spark"></div>
+          </div>
+
+          <div class="meta" id="metaText"></div>
+
+          <div class="buttons">
+            <button class="btn btnEnhance" id="enhanceBtn">강화하기</button>
+            <button class="btn btnSell" id="sellBtn">판매하기</button>
+            <button class="btn btnKeep" id="keepBtn">킵해두기</button>
+          </div>
+
+          <div class="log" id="logBox">
+            <b>시작!</b> 1단계 나무검이 준비됐어. 강화/판매/킵/배틀 버튼으로 진행해봐!
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="side">
+      <div class="sidePanel">
+        <button class="sideBtn" id="battleBtn">배틀</button>
+        <button class="sideBtn" id="inventoryBtn">인벤토리</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Fullscreen FX overlay -->
+  <div id="fx" class="fx" aria-hidden="true"></div>
+
+  <!-- Inventory Modal -->
+  <div class="modalBack" id="invBack" aria-hidden="true">
+    <div class="modal">
+      <h2>인벤토리 (1칸)</h2>
+      <div class="hint">
+        - 킵해두기: 현재 검을 인벤에 저장하고, 현재 검은 1단계로 돌아가.<br>
+        - 인벤은 1칸이라 이미 차 있으면 저장 불가.<br>
+        - 꺼내기: <b>현재 검이 1단계일 때만</b> 가능. 꺼내면 인벤은 비워짐.
+      </div>
+      <div class="card" id="invCard"></div>
+      <div class="row">
+        <button class="btn btnSell" id="invClose">창 닫기</button>
+        <button class="btn btnEnhance" id="invTake">꺼내기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Battle Modal -->
+  <div class="modalBack" id="battleBack" aria-hidden="true">
+    <div class="modal">
+      <h2>배틀</h2>
+      <div class="hint">
+        상대는 랜덤(1~25단계).<br>
+        내 검 단계가 상대 단계보다 <b>같거나 높으면 승리</b> → <b>현재 검 판매가 × 2</b> 획득.<br>
+        지면 <b>보유 금액 전부 0원</b>.
+      </div>
+      <div class="card" id="battleCard"></div>
+      <div class="row">
+        <button class="btn btnSell" id="battleClose">창 닫기</button>
+        <button class="btn btnEnhance" id="battleStart">배틀 시작</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help Modal -->
+  <div class="modalBack" id="helpBack" aria-hidden="true">
+    <div class="modal">
+      <h2>도움말</h2>
+      <div class="card">
+        <div class="hint">
+          <b>강화하기</b>: 비용 차감 → (성공) 다음 단계 / (실패) 유지 / (파괴) 1단계 초기화<br>
+          <b>판매하기</b>: 현재 단계의 얻는가격만큼 돈 획득 후 1단계로 돌아감<br>
+          <b>킵해두기</b>: 인벤이 비어있을 때만 현재 검을 저장, 그리고 1단계로 돌아감<br>
+          <b>꺼내기</b>: 현재 검이 1단계일 때만 가능, 인벤 검을 그대로 꺼내옴(인벤 비움)<br>
+          <b>배틀</b>: 상대는 랜덤 1~25단계. 내 단계 ≥ 상대면 승리(판매가×2), 아니면 돈 0원
+        </div>
+      </div>
+      <table class="table" id="helpTable"></table>
+      <div class="row">
+        <button class="btn btnSell" id="helpClose">창 닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
